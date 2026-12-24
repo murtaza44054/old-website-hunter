@@ -5,6 +5,7 @@ OVERPASS_URLS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
 ]
+USER_AGENT = "OldWebsiteHunter/1.0 (+https://github.com/murtaza44054/old-website-hunter)"
 
 CATEGORY_TAGS = {
     "Plumber": ['["craft"="plumber"]'],
@@ -25,7 +26,7 @@ def _geocode(place, country):
     query = f"{place}, {country}"
     r = requests.get("https://nominatim.openstreetmap.org/search",
                      params={"q": query, "format": "jsonv2", "limit": 1},
-                     headers={"User-Agent": "OldWebsiteHunter/1.0 (local prospect research)"},
+                     headers={"User-Agent": USER_AGENT},
                      timeout=25)
     r.raise_for_status()
     data = r.json()
@@ -50,7 +51,7 @@ def find_businesses(country, city, category, limit=30):
     for endpoint in OVERPASS_URLS:
         try:
             resp = requests.post(endpoint, data={"data": query},
-                                 headers={"User-Agent": "OldWebsiteHunter/1.0"},
+                                 headers={"User-Agent": USER_AGENT},
                                  timeout=60)
             resp.raise_for_status()
             data = resp.json()

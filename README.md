@@ -10,6 +10,12 @@ A free, local web application for discovering businesses in the UK and USA from 
 - **Email extraction** only checks the homepage and a few common contact/about paths. It is not guaranteed to find the owner or a deliverable mailbox.
 - OpenStreetMap coverage varies by location and category. A business missing from results may still exist.
 
+## Website review signals
+
+The results include the homepage response code, whether the final request used HTTPS, whether a viewport meta tag and non-empty page title were found, archive years, and the reported domain registration date. These are review clues, not a website quality score: a viewport tag does not prove a responsive design, and archive/domain dates do not establish when the current website was built. Result filters can narrow the list by website listing, HTTPS, viewport-tag presence, and Wayback history; CSV export follows the active filters.
+
+Discovery results are cached for one hour and website audits for 24 hours to reduce repeated requests to public services. Use **Refresh sources** to clear those cached results and run the search again. RDAP and Wayback results distinguish unavailable services from responses that contain no data.
+
 ## Windows setup
 
 1. Install Python 3.11 or 3.12 from https://www.python.org/downloads/windows/ and enable **Add Python to PATH**.
